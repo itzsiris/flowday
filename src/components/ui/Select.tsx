@@ -30,7 +30,7 @@ const Select = <T extends string>({ selected, setSelected, columns, title, id }:
         aria-haspopup='listbox'
         aria-expanded={isOpen}
         id={id}
-        className={`bg-surface border-border text-foreground hover:bg-surface hover:border-accent justify-center relative overflow-hidden whitespace-nowrap ${isOpen ? 'border-accent' : ''}`}
+        className={`bg-background/20 backdrop-blur-sm border-white/10 text-foreground hover:bg-surface hover:border-accent justify-center relative overflow-hidden whitespace-nowrap ${isOpen ? 'border-accent' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <AnimatePresence mode='popLayout' initial={false}>
@@ -54,7 +54,7 @@ const Select = <T extends string>({ selected, setSelected, columns, title, id }:
             transition={{ duration: 0.2 }}
             aria-labelledby={id}
             role='listbox'
-            className='absolute bg-surface border-2 border-border p-5 flex flex-col gap-2 rounded-md z-10 top-full'
+            className='absolute bg-background/20 backdrop-blur-sm border border-white/10 p-5 flex flex-col gap-2 rounded-md z-10 top-full mt-1'
           >
             {columns.map(column => (
               <li

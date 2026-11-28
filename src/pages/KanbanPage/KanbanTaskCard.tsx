@@ -38,7 +38,7 @@ const KanbanTaskCard = ({ id, name, date, priority, column, lastColumnBeforeComp
         layoutId={`task-${id}`}
         layoutCrossfade={false}
         {...motionSettings}
-        className='flex flex-col gap-2 bg-surface p-5 rounded-md border-2 border-border'
+        className='flex flex-col gap-2 bg-background/20 backdrop-blur-sm p-5 rounded-md border border-white/10 '
       >
         <div className='flex gap-2 items-center justify-between'>
           <div className='flex gap-2 min-w-0'>
@@ -80,7 +80,13 @@ const KanbanTaskCard = ({ id, name, date, priority, column, lastColumnBeforeComp
                   priority: priority === 'low' ? 'medium' : priority === 'medium' ? 'high' : 'low'
                 })
               }
-              className={`px-1 py-0.5 rounded-md cursor-pointer ${priority === 'high' ? 'bg-priority-high-bg text-priority-high-text' : priority === 'medium' ? 'bg-priority-medium-bg text-priority-medium-text' : 'bg-priority-low-bg text-priority-low-text'}`}
+              className={`px-1 py-0.5 rounded-md cursor-pointer ${
+                priority === 'high'
+                  ? 'bg-priority-high-bg text-priority-high'
+                  : priority === 'medium'
+                    ? 'bg-priority-medium-bg text-priority-medium'
+                    : 'bg-priority-low-bg text-priority-low'
+              }`}
             >
               <span>{priority.charAt(0).toUpperCase() + priority.slice(1)}</span>
             </motion.button>

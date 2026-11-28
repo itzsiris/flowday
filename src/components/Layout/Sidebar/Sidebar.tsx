@@ -16,7 +16,7 @@ const Sidebar = () => {
     }
   }
   return (
-    <aside className='border-r border-border bg-surface w-48 shrink-0 p-5'>
+    <aside className='border-r border-white/10 bg-background/20 backdrop-blur-sm w-48 shrink-0 p-5'>
       <ul className='flex flex-col gap-5 min-h-full'>
         {SIDEBAR_DATA.map(item => (
           <li key={item.to}>

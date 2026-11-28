@@ -11,7 +11,7 @@ const UserInfo = () => {
         <span className='text-xs text-muted'>{userEmail}</span>
       </div>
       <div>
-        <span className='bg-accent p-1 text-on-accent rounded-md w-8 h-8 flex items-center justify-center'>
+        <span className='bg-linear-to-tr from-accent to-accent-secondary p-1 text-foreground rounded-md w-8 h-8 flex items-center justify-center'>
           {userName.charAt(0).toUpperCase()}
         </span>
       </div>

@@ -2,7 +2,7 @@ import { baseMotionSettings } from '@/constants/motion.settings'
 import { formatDate } from '@/utils/formatDate'
 import { DayPicker, getDefaultClassNames } from '@daypicker/react'
 import '@daypicker/react/style.css'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion } from 'motion/react'
 import { useState } from 'react'
 import MotionButton from './MotionButton'
 
@@ -14,12 +14,6 @@ interface Props {
 }
 
 const DatePicker = ({ id, title, selected, setSelected }: Props) => {
-  console.log('DatePicker selected:', {
-    value: selected,
-    type: typeof selected,
-    isDate: selected instanceof Date,
-    time: selected instanceof Date ? selected.getTime() : null
-  })
   const [isOpen, setIsOpen] = useState(false)
   const defaultClassNames = getDefaultClassNames()
 
@@ -38,7 +32,7 @@ const DatePicker = ({ id, title, selected, setSelected }: Props) => {
         aria-haspopup='listbox'
         aria-expanded={isOpen}
         id={id}
-        className={`bg-surface border-border text-foreground hover:bg-surface hover:border-accent justify-center relative overflow-hidden whitespace-nowrap ${isOpen ? 'border-accent' : ''}`}
+        className={` bg-background/20 backdrop-blur-sm border-border text-foreground hover:bg-surface hover:border-accent justify-center relative overflow-hidden whitespace-nowrap ${isOpen ? 'border-accent' : ''}`}
         onClick={() => setIsOpen(!isOpen)}
       >
         <AnimatePresence mode='popLayout' initial={false}>
@@ -60,7 +54,7 @@ const DatePicker = ({ id, title, selected, setSelected }: Props) => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 5 }}
             transition={{ duration: 0.2 }}
-            className='absolute z-10 top-full'
+            className='absolute z-10 top-full bg-background/20 backdrop-blur-sm border border-white/10 mt-1 rounded-md'
           >
             <DayPicker
               animate
@@ -69,9 +63,9 @@ const DatePicker = ({ id, title, selected, setSelected }: Props) => {
               onSelect={setSelected}
               footer={selected ? `Selected: ${selected.toLocaleDateString()}` : 'Pick a day.'}
               classNames={{
-                root: `${defaultClassNames.root} bg-surface border-2 border-border p-5 flex flex-col gap-2 rounded-md`,
-                selected: `bg-accent text-background font-medium rounded-md transition-colors duration-200`,
-                today: `bg-foreground text-background font-medium rounded-md transition-colors duration-200`,
+                root: `${defaultClassNames.root} p-5 flex flex-col gap-2`,
+                selected: `bg-linear-to-tr from-accent to-accent-secondary font-medium rounded-md transition-colors duration-200 text-foreground`,
+                today: `bg-accent/50 font-medium rounded-md transition-colors duration-200 text-foreground`,
                 chevron: `fill-accent hover:!fill-foreground transition-colors duration-200`
               }}
             />

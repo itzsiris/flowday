@@ -12,10 +12,62 @@ body {
   color: var(--color-selection-foreground);
 }
 
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.65'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+  mix-blend-mode: soft-light;
+}
+
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  25% {
+    transform: translate3d(40px, -50px, 0) scale(1.1);
+  }
+
+  50% {
+    transform: translate3d(-30px, 40px, 0) scale(0.95);
+  }
+
+  75% {
+    transform: translate3d(50px, 20px, 0) scale(1.05);
+  }
+}
+
+.animate-blob {
+  animation: blob 20s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animation-delay-2000 {
+  animation-delay: -7s;
+}
+
+.animation-delay-4000 {
+  animation-delay: -14s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-blob {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 @theme {
   --color-background: #09090f;
-  --color-surface: #06070c;
-  --color-raised: #191a1b;
+  --color-surface: #09090f;
   --color-active: #27282a;
   --color-foreground: #e2e3e5;
   --color-dim: #bfc0c2;
@@ -26,35 +78,29 @@ body {
   --color-selection: #303133;
   --color-selection-foreground: #e2e3e5;
   --color-ring: #5e69d1;
-  --color-accent: #593bcc;
-  --color-accent-hover: #85878e;
+  --color-accent: #7c64fe;
+  --color-accent-secondary: #5c3ed0;
   --color-accent-bg: #27282a;
   --color-on-accent: #09090a;
   --color-signal: #f0bf00;
   --color-destructive: #d9343f;
-
-  --font-base: 'Space Grotesk', sans-serif;
-  --font-heading: 'Fraunces', sans-serif;
 }
 
 @theme static {
-  --color-priority-low: #26a544;
-  --color-priority-low-text: #8fd9a3;
-  --color-priority-low-bg: color-mix(in srgb, var(--color-priority-low) 22%, var(--color-surface));
+  --color-priority-low: #5bce7d;
+  --color-priority-low-bg: color-mix(in srgb, var(--color-priority-low) 16%, var(--color-surface));
 
-  --color-priority-medium: #f0bf00;
-  --color-priority-medium-text: #fecb00;
+  --color-priority-medium: #f7c243;
   --color-priority-medium-bg: color-mix(
     in srgb,
-    var(--color-priority-medium) 22%,
+    var(--color-priority-medium) 16%,
     var(--color-surface)
   );
 
-  --color-priority-high: #f34e52;
-  --color-priority-high-text: #ffc2c4;
+  --color-priority-high: #db7878;
   --color-priority-high-bg: color-mix(
     in srgb,
-    var(--color-priority-high) 22%,
+    var(--color-priority-high) 16%,
     var(--color-surface)
   );
 }

@@ -26,12 +26,7 @@ const KanbanAddTaskForm = ({ column }: { column: ITask['column'] }) => {
           })}
           className={errors.name ? 'border-red-500/30' : ''}
         />
-        <Button
-          type='submit'
-          disabled={isLoading}
-          variant='default'
-          className='justify-center w-fit'
-        >
+        <Button type='submit' disabled={isLoading} className='justify-center w-fit'>
           Add
         </Button>
       </motion.form>
