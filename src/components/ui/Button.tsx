@@ -1,0 +1,27 @@
+import type { ComponentProps } from 'react'
+import { cn } from '../../utils/cn'
+
+type Props = ComponentProps<'button'> & { variant?: 'default' | 'inactive' }
+const BUTTON_BASE =
+  'flex gap-2 items-center w-full px-2 py-1 cursor-pointer transition-colors duration-200 border border-transparent rounded-md whitespace-nowrap'
+export const BUTTON_CLASSNAME = `${BUTTON_BASE} bg-accent hover:bg-accent-hover  text-background`
+export const BUTTON_INACTIVE = `${BUTTON_BASE} bg-transparent text-muted hover:bg-accent/10 hover:text-foreground`
+export const BUTTON_DISABLED = 'disabled:opacity-60'
+
+const Button = ({ className, type = 'button', children, variant = 'default', ...props }: Props) => {
+  return (
+    <button
+      className={cn(
+        variant === 'default' ? BUTTON_CLASSNAME : BUTTON_INACTIVE,
+        BUTTON_DISABLED,
+        className
+      )}
+      type={type}
+      {...props}
+    >
+      {children}
+    </button>
+  )
+}
+
+export default Button
