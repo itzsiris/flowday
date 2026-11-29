@@ -1,9 +1,10 @@
 import { DatePicker, Input, MotionButton, Select } from '@/components/ui'
+import { motionSettings } from '@/constants/motion.settings'
 import { TASK_COLUMNS, TASK_PRIORITIES } from '@/entities/task'
 import useDateUrlParam from '@/hooks/useDateUrlParam'
 import useUrlParam from '@/hooks/useUrlParam'
 import { formatDate } from '@/utils/formatDate'
-import { LayoutGroup } from 'motion/react'
+import { LayoutGroup, motion } from 'motion/react'
 import { type SubmitEvent } from 'react'
 import { useSearchParams } from 'react-router'
 
@@ -57,62 +58,51 @@ const KanbanFilters = () => {
     })
   }
   return (
-    <>
-      <h2
-        className='text-xl
-      '
-      >
-        Filters
-      </h2>
-
-      <form onSubmit={handleFiltersSubmit} className='flex gap-5 items-center'>
-        <LayoutGroup>
-          <div className='flex flex-col gap-2 '>
-            <label htmlFor='name'>Name</label>
-            <Input
-              type='text'
-              placeholder='Search tasks...'
-              defaultValue={rawName}
-              key={rawName}
-              variant='secondary'
-              name='rawName'
-              id='name'
-              className='max-w-fit'
-            />
-          </div>
-
-          <Select
-            selected={selectedColumn}
-            setSelected={setSelectedColumn}
-            columns={SELECTED_COLUMNS}
-            title='Column'
-            id='column'
+    <motion.form
+      {...motionSettings}
+      onSubmit={handleFiltersSubmit}
+      className='flex gap-5 items-center'
+    >
+      <LayoutGroup>
+        <div className='flex flex-col gap-2 '>
+          <label htmlFor='name'>Name</label>
+          <Input
+            type='text'
+            placeholder='Search tasks...'
+            defaultValue={rawName}
+            key={rawName}
+            name='rawName'
+            id='name'
+            className='max-w-fit'
           />
-          <Select
-            selected={selectedPriority}
-            setSelected={setSelectedPriority}
-            columns={SELECTED_PRIORITIES}
-            title='Priority'
-            id='priority'
-          />
-          <DatePicker
-            id='date'
-            title='Date'
-            selected={selectedDate}
-            setSelected={setSelectedDate}
-          />
+        </div>
 
-          <MotionButton
-            type='submit'
-            className='max-w-fit self-end'
-            transition={{ duration: 0.2 }}
-            layout='position'
-          >
-            Search
-          </MotionButton>
-        </LayoutGroup>
-      </form>
-    </>
+        <Select
+          selected={selectedColumn}
+          setSelected={setSelectedColumn}
+          columns={SELECTED_COLUMNS}
+          title='Column'
+          id='column'
+        />
+        <Select
+          selected={selectedPriority}
+          setSelected={setSelectedPriority}
+          columns={SELECTED_PRIORITIES}
+          title='Priority'
+          id='priority'
+        />
+        <DatePicker id='date' title='Date' selected={selectedDate} setSelected={setSelectedDate} />
+
+        <MotionButton
+          type='submit'
+          className='max-w-fit self-end'
+          transition={{ duration: 0.2 }}
+          layout='position'
+        >
+          Search
+        </MotionButton>
+      </LayoutGroup>
+    </motion.form>
   )
 }
 

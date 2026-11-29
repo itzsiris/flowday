@@ -22,7 +22,7 @@ const KanbanTaskColumn = ({ tasks, column }: Props) => {
       ref={ref}
       className={`flex flex-col w-72 shrink-0 group border-2 transition-colors duration-200 rounded-md p-4 ${isDropTarget ? ' border-accent' : 'border-transparent'}`}
     >
-      <h3 className='text-2xl mb-5 text-center'>{title}</h3>
+      <h2 className='text-2xl mb-5 text-center font-bold'>{title}</h2>
       <div className='flex flex-col'>
         <AnimatePresence mode='popLayout' initial={false}>
           {filteredTasks.length > 0 ? (

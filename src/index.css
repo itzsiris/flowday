@@ -8,8 +8,8 @@ body {
 }
 
 ::selection {
-  background: var(--color-selection);
-  color: var(--color-selection-foreground);
+  background: var(--color-accent);
+  color: var(--color-surface);
 }
 
 .bg-noise {
@@ -68,22 +68,11 @@ body {
 @theme {
   --color-background: #09090f;
   --color-surface: #09090f;
-  --color-active: #27282a;
   --color-foreground: #e2e3e5;
-  --color-dim: #bfc0c2;
   --color-muted: #949597;
-  --color-faint: #565658;
   --color-border: #27282a;
-  --color-border-soft: #1e1f21;
-  --color-selection: #303133;
-  --color-selection-foreground: #e2e3e5;
-  --color-ring: #5e69d1;
   --color-accent: #7c64fe;
   --color-accent-secondary: #5c3ed0;
-  --color-accent-bg: #27282a;
-  --color-on-accent: #09090a;
-  --color-signal: #f0bf00;
-  --color-destructive: #d9343f;
 }
 
 @theme static {
