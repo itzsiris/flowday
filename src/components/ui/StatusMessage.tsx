@@ -1,7 +1,7 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 const StatusMessage = ({ children }: { children: ReactNode }) => {
-  return <div>{children}</div>
-}
+	return <div>{children}</div>;
+};
 
-export default StatusMessage
+export default StatusMessage;

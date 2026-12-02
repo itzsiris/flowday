@@ -1,6 +1,11 @@
-import { motion } from 'motion/react'
-import Button from './Button'
+import { motion } from "motion/react";
+import type { ComponentProps } from "react";
+import Button from "./Button";
 
-const MotionButton = motion.create(Button)
+const MotionButtonElement = motion.create(Button);
 
-export default MotionButton
+const MotionButton = (props: ComponentProps<typeof MotionButtonElement>) => {
+	return <MotionButtonElement {...props} />;
+};
+
+export default MotionButton;

@@ -1,95 +1,99 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
-@import 'tailwindcss';
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
+@import "tailwindcss";
 
 html,
 body {
-  background: var(--color-background);
-  font-family: 'Inter', sans-serif;
+	background: var(--color-background);
+	font-family: "Inter", sans-serif;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: var(--color-surface);
+	background: var(--color-accent);
+	color: var(--color-surface);
 }
 
 .bg-noise {
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.65'/%3E%3C/svg%3E");
-  background-repeat: repeat;
-  background-size: 180px 180px;
-  mix-blend-mode: soft-light;
+	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.65'/%3E%3C/svg%3E");
+	background-repeat: repeat;
+	background-size: 180px 180px;
+	mix-blend-mode: soft-light;
 }
 
 .bg-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-  background-size: 40px 40px;
+	background-image:
+		linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+	background-size: 40px 40px;
 }
 
 @keyframes blob {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+	0%,
+	100% {
+		transform: translate3d(0, 0, 0) scale(1);
+	}
 
-  25% {
-    transform: translate3d(40px, -50px, 0) scale(1.1);
-  }
+	25% {
+		transform: translate3d(40px, -50px, 0) scale(1.1);
+	}
 
-  50% {
-    transform: translate3d(-30px, 40px, 0) scale(0.95);
-  }
+	50% {
+		transform: translate3d(-30px, 40px, 0) scale(0.95);
+	}
 
-  75% {
-    transform: translate3d(50px, 20px, 0) scale(1.05);
-  }
+	75% {
+		transform: translate3d(50px, 20px, 0) scale(1.05);
+	}
 }
 
 .animate-blob {
-  animation: blob 20s ease-in-out infinite;
-  will-change: transform;
+	animation: blob 20s ease-in-out infinite;
+	will-change: transform;
 }
 
 .animation-delay-2000 {
-  animation-delay: -7s;
+	animation-delay: -7s;
 }
 
 .animation-delay-4000 {
-  animation-delay: -14s;
+	animation-delay: -14s;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-blob {
-    animation: none;
-    will-change: auto;
-  }
+	.animate-blob {
+		animation: none;
+		will-change: auto;
+	}
 }
 
 @theme {
-  --color-background: #09090f;
-  --color-surface: #09090f;
-  --color-foreground: #e2e3e5;
-  --color-muted: #949597;
-  --color-border: #27282a;
-  --color-accent: #7c64fe;
-  --color-accent-secondary: #5c3ed0;
+	--color-background: #09090f;
+	--color-surface: #09090f;
+	--color-foreground: #e2e3e5;
+	--color-muted: #949597;
+	--color-border: #27282a;
+	--color-accent: #7c64fe;
+	--color-accent-secondary: #5c3ed0;
 }
 
 @theme static {
-  --color-priority-low: #5bce7d;
-  --color-priority-low-bg: color-mix(in srgb, var(--color-priority-low) 16%, var(--color-surface));
+	--color-priority-low: #5bce7d;
+	--color-priority-low-bg: color-mix(
+		in srgb,
+		var(--color-priority-low) 16%,
+		var(--color-surface)
+	);
 
-  --color-priority-medium: #f7c243;
-  --color-priority-medium-bg: color-mix(
-    in srgb,
-    var(--color-priority-medium) 16%,
-    var(--color-surface)
-  );
+	--color-priority-medium: #f7c243;
+	--color-priority-medium-bg: color-mix(
+		in srgb,
+		var(--color-priority-medium) 16%,
+		var(--color-surface)
+	);
 
-  --color-priority-high: #db7878;
-  --color-priority-high-bg: color-mix(
-    in srgb,
-    var(--color-priority-high) 16%,
-    var(--color-surface)
-  );
+	--color-priority-high: #db7878;
+	--color-priority-high-bg: color-mix(
+		in srgb,
+		var(--color-priority-high) 16%,
+		var(--color-surface)
+	);
 }
