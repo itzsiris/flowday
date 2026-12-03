@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { NavLink } from "react-router";
-import { BUTTON_BASE, BUTTON_INACTIVE } from "@/components/ui/Button";
+import { BUTTON_CLASSNAME, BUTTON_INACTIVE } from "@/components/ui/Button";
 import { cn } from "@/utils/cn";
 
 interface Props {
@@ -16,8 +16,8 @@ const SideBarLink = ({ to, icon: Icon, label }: Props) => {
 			className={({ isActive }) =>
 				cn(
 					isActive
-						? `${BUTTON_BASE} text-accent bg-accent/10`
-						: `${BUTTON_INACTIVE} hover:bg-surface`,
+						? `${BUTTON_CLASSNAME}`
+						: `${BUTTON_INACTIVE} hover:bg-background-inactive-hover hover:text-inactive-foreground-hover`,
 				)
 			}
 		>

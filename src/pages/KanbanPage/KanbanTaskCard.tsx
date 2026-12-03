@@ -53,7 +53,7 @@ const KanbanTaskCard = ({
 				layoutId={`task-${id}`}
 				layoutCrossfade={false}
 				{...motionSettings}
-				className="flex flex-col gap-2 bg-background/20 backdrop-blur-sm p-5 rounded-md border border-white/10 "
+				className="flex flex-col gap-2 bg-surface p-5 rounded-md border border-white/10 "
 			>
 				<div className="flex gap-2 items-center justify-between">
 					<div className="flex gap-2 min-w-0">

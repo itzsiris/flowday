@@ -40,7 +40,7 @@ const DatePicker = ({ label, value, onChange }: Props) => {
 				<Group
 					className={cn(
 						BUTTON_CLASSNAME,
-						"outline-none bg-none bg-background/20 backdrop-blur-sm border-white/10 text-foreground hover:bg-surface hover:border-accent data-focus-visible:border-accent justify-center relative whitespace-nowrap group-data-[open=true]:border-accent",
+						"outline-none bg-background border-white/10 text-foreground hover:border-accent data-focus-visible:border-accent justify-center relative whitespace-nowrap group-data-[open=true]:border-accent",
 					)}
 				>
 					<DateInput>
@@ -51,12 +51,12 @@ const DatePicker = ({ label, value, onChange }: Props) => {
 							/>
 						)}
 					</DateInput>
-					<Button className="cursor-pointer outline-none data-focus-visible:text-accent hover:text-accent transition-colors duration-200">
+					<Button className="cursor-pointer outline-none data-focus-visible:text-accent hover:text-accent group-data-[open=true]:text-accent transition-colors duration-200">
 						<CalendarIcon strokeWidth={1.5} aria-hidden />
 					</Button>
 				</Group>
 				<Popover className="group/popover transition-[translate] duration-200 data-entering:-translate-y-1 data-exiting:translate-y-1">
-					<Dialog className="absolute bg-background/20 backdrop-blur-sm border border-white/10 p-5 flex flex-col gap-2 rounded-md z-10 top-full mt-1 transition-opacity duration-200 group-data-entering/popover:opacity-0 group-data-exiting/popover:opacity-0">
+					<Dialog className="absolute bg-background border border-white/10 p-5 flex flex-col gap-2 rounded-md z-10 top-full mt-1 transition-opacity duration-200 group-data-entering/popover:opacity-0 group-data-exiting/popover:opacity-0">
 						<Calendar className="text-foreground">
 							<header className="flex gap-8 text-center items-center justify-center mb-2">
 								<Button

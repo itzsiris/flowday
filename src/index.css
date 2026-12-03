@@ -12,20 +12,6 @@ body {
 	color: var(--color-surface);
 }
 
-.bg-noise {
-	background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.65'/%3E%3C/svg%3E");
-	background-repeat: repeat;
-	background-size: 180px 180px;
-	mix-blend-mode: soft-light;
-}
-
-.bg-grid {
-	background-image:
-		linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
-		linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
-	background-size: 40px 40px;
-}
-
 @keyframes blob {
 	0%,
 	100% {
@@ -66,31 +52,32 @@ body {
 }
 
 @theme {
-	--color-background: #09090f;
-	--color-surface: #09090f;
-	--color-foreground: #e2e3e5;
+	--color-background: #0b0c09;
+	--color-background-inactive-hover: #202f02;
+	--color-inactive-foreground-hover: #c0d89e;
+	--color-surface: #171915;
+	--color-foreground: #eeefec;
 	--color-muted: #949597;
-	--color-border: #27282a;
-	--color-accent: #7c64fe;
-	--color-accent-secondary: #5c3ed0;
+	--color-border: #2c2f29;
+	--color-accent: #acd564;
 }
 
 @theme static {
-	--color-priority-low: #5bce7d;
+	--color-priority-low: #87e7a1;
 	--color-priority-low-bg: color-mix(
 		in srgb,
 		var(--color-priority-low) 16%,
 		var(--color-surface)
 	);
 
-	--color-priority-medium: #f7c243;
+	--color-priority-medium: #fed7a1;
 	--color-priority-medium-bg: color-mix(
 		in srgb,
 		var(--color-priority-medium) 16%,
 		var(--color-surface)
 	);
 
-	--color-priority-high: #db7878;
+	--color-priority-high: #ff515a;
 	--color-priority-high-bg: color-mix(
 		in srgb,
 		var(--color-priority-high) 16%,

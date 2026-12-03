@@ -51,7 +51,7 @@ export default function Select<T extends string>({
 					transition={{ duration: 0.2 }}
 					className={cn(
 						BUTTON_CLASSNAME,
-						"outline-none bg-none bg-background/20 backdrop-blur-sm border-white/10 text-foreground hover:bg-surface hover:border-accent data-focus-visible:border-accent justify-center relative whitespace-nowrap group-data-[open=true]:border-accent",
+						"outline-none bg-none bg-transparent border-white/10 text-foreground hover:border-accent data-focus-visible:border-accent justify-center relative whitespace-nowrap group-data-[open=true]:border-accent",
 					)}
 				>
 					<SelectValue>
@@ -77,7 +77,7 @@ export default function Select<T extends string>({
 				</MotionAriaButton>
 				<Popover className="group/popover transition-[translate] duration-200 data-entering:-translate-y-1 data-exiting:translate-y-1">
 					<ListBox
-						className="absolute bg-background/20 backdrop-blur-sm border border-white/10 p-5 flex flex-col gap-2 rounded-md z-10 top-full mt-1 transition-opacity duration-200 group-data-entering/popover:opacity-0 group-data-exiting/popover:opacity-0"
+						className="absolute bg-background border border-white/10 p-5 flex flex-col gap-2 rounded-md z-10 top-full mt-1 transition-opacity duration-200 group-data-entering/popover:opacity-0 group-data-exiting/popover:opacity-0"
 						items={items}
 					>
 						{children}

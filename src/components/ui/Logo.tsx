@@ -1,4 +1,5 @@
 import { ListTodo } from "lucide-react";
+import { Link } from "react-router";
 import { cn } from "@/utils/cn";
 
 const Logo = ({
@@ -9,17 +10,17 @@ const Logo = ({
 	className?: string;
 }) => {
 	return (
-		<div className="flex gap-2 items-center justify-center">
+		<Link to="/" className="flex gap-2 items-center justify-center">
 			<ListTodo
 				size={size}
-				strokeWidth={3}
-				color="var(--color-foreground)"
-				className="bg-linear-to-br from-accent to-accent-secondary rounded-md p-2"
+				strokeWidth={2}
+				color="var(--color-background)"
+				className="bg-accent rounded-md p-2"
 			/>
 			<span className={cn("text-2xl text-foreground font-bold", className)}>
 				Flowday
 			</span>
-		</div>
+		</Link>
 	);
 };
 

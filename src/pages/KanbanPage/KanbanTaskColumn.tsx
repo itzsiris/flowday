@@ -1,7 +1,7 @@
 import { useDroppable } from "@dnd-kit/react";
 import { AnimatePresence, motion } from "motion/react";
 import { motionSettings } from "@/constants/motion.settings";
-import { type ITask } from "@/entities/task";
+import type { ITask } from "@/entities/task";
 import camelCaseToTitleCase from "@/utils/camelCaseToTitleCase";
 import AddTaskForm from "./KanbanAddTaskForm";
 import KanbanTaskCard from "./KanbanTaskCard";
@@ -22,7 +22,7 @@ const KanbanTaskColumn = ({ tasks, column }: Props) => {
 			ref={ref}
 			className={`flex flex-col w-72 shrink-0 group border-2 transition-colors duration-200 rounded-md p-4 ${isDropTarget ? " border-accent" : "border-transparent"}`}
 		>
-			<h2 className="text-2xl mb-5 text-center font-bold">{title}</h2>
+			<h2 className="text-2xl mb-5 self-start font-bold">{title}</h2>
 			<div className="flex flex-col">
 				<AnimatePresence mode="popLayout" initial={false}>
 					{filteredTasks.length > 0 ? (
