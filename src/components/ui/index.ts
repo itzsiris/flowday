@@ -1,4 +1,5 @@
 export { default as Button } from "./Button";
+export { default as ClearQueryButton } from "./ClearQueryButton";
 export { default as CustomToaster } from "./CustomToaster";
 export { default as DatePicker } from "./DatePicker";
 export { default as Input } from "./Input";

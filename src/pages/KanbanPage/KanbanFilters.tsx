@@ -2,6 +2,7 @@ import { LayoutGroup, motion } from "motion/react";
 import type { SubmitEvent } from "react";
 import { useSearchParams } from "react-router";
 import {
+	ClearQueryButton,
 	DatePicker,
 	Input,
 	MotionButton,
@@ -68,10 +69,10 @@ const KanbanFilters = () => {
 		<motion.form
 			{...motionSettings}
 			onSubmit={handleFiltersSubmit}
-			className="flex gap-5 items-center"
+			className="flex gap-5 items-center group"
 		>
 			<LayoutGroup>
-				<div className="flex flex-col gap-2 ">
+				<div className="flex flex-col gap-2">
 					<label htmlFor="name">Name</label>
 					<Input
 						type="text"
@@ -119,6 +120,10 @@ const KanbanFilters = () => {
 				>
 					Search
 				</MotionButton>
+				<ClearQueryButton
+					label="Clear"
+					queriesArray={["name", "column", "date", "priority"]}
+				/>
 			</LayoutGroup>
 		</motion.form>
 	);
