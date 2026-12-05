@@ -34,10 +34,10 @@ const ClearQueryButton = ({ label, queriesArray }: Props) => {
 				<button
 					onClick={handleClearQueries}
 					aria-label={label}
-					className="flex items-center justify-center text-muted duration-200 transition-[color,opacity] hover:text-priority-high cursor-pointer opacity-0 outline-0 group-hover:opacity-100 focus-visible:opacity-100 group-has-data-[open=true]:opacity-100 focus-visible:text-priority-high h-8.5"
+					className="flex items-center justify-center text-border duration-200 transition-[color,opacity] hover:text-priority-high cursor-pointer opacity-0 outline-0 group-hover:opacity-100 focus-visible:opacity-100 group-has-data-[open=true]:opacity-100 focus-visible:text-priority-high h-8.5"
 					type="button"
 				>
-					<X strokeWidth={1.5} aria-hidden />
+					<X strokeWidth={1} aria-hidden />
 				</button>
 			</motion.div>
 		</AnimatePresence>

@@ -13,8 +13,7 @@ import {
 } from "react-aria-components/Select";
 import { baseMotionSettings } from "@/constants/motion.settings";
 import camelCaseToTitleCase from "@/utils/camelCaseToTitleCase";
-import { cn } from "@/utils/cn";
-import { BUTTON_CLASSNAME } from "./Button";
+import { SELECT_CLASSNAME } from "./Button";
 
 const MotionAriaButton = motion.create(Button);
 const MotionChevronDown = motion.create(ChevronDown);
@@ -49,10 +48,7 @@ export default function Select<T extends string>({
 				<MotionAriaButton
 					layout
 					transition={{ duration: 0.2 }}
-					className={cn(
-						BUTTON_CLASSNAME,
-						"outline-none bg-none bg-transparent border-white/10 text-foreground hover:border-accent data-focus-visible:border-accent justify-center relative whitespace-nowrap group-data-[open=true]:border-accent",
-					)}
+					className={SELECT_CLASSNAME}
 				>
 					<SelectValue>
 						{({ selectedText }) => (

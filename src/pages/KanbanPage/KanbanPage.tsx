@@ -4,6 +4,9 @@ import { useSearchParams } from "react-router";
 import { StatusMessage, Title } from "@/components/ui";
 import {
 	filterTasks,
+	ORDER_VARIANTS,
+	SORT_VARIANTS,
+	sortTasks,
 	TASK_COLUMNS,
 	TASK_PRIORITIES,
 	useMoveTask,
@@ -23,6 +26,9 @@ const KanbanPage = () => {
 	const rawDate = searchParams.get("date");
 	const rawPriority = searchParams.get("priority");
 
+	const sortBy = searchParams.get("sortBy");
+	const order = searchParams.get("order");
+
 	const filteredTasks = filterTasks({
 		tasks,
 		name: rawName.trim().toLowerCase(),
@@ -30,6 +36,11 @@ const KanbanPage = () => {
 		priority:
 			TASK_PRIORITIES.find((priority) => priority === rawPriority) ?? null,
 		date: parseDate(rawDate) ?? null,
+	});
+	const sortedTasks = sortTasks({
+		tasks: filteredTasks,
+		sortBy: SORT_VARIANTS.find((variant) => variant === sortBy) ?? null,
+		order: ORDER_VARIANTS.find((variant) => variant === order) ?? null,
 	});
 
 	if (isLoading) {
@@ -72,11 +83,11 @@ const KanbanPage = () => {
 						}}
 					>
 						<div className="flex justify-between">
-							<KanbanTaskColumn tasks={filteredTasks} column="today" />
-							<KanbanTaskColumn tasks={filteredTasks} column="tomorrow" />
-							<KanbanTaskColumn tasks={filteredTasks} column="onThisWeek" />
-							<KanbanTaskColumn tasks={filteredTasks} column="onNextWeek" />
-							<KanbanTaskColumn tasks={filteredTasks} column="completed" />
+							<KanbanTaskColumn tasks={sortedTasks} column="today" />
+							<KanbanTaskColumn tasks={sortedTasks} column="tomorrow" />
+							<KanbanTaskColumn tasks={sortedTasks} column="onThisWeek" />
+							<KanbanTaskColumn tasks={sortedTasks} column="onNextWeek" />
+							<KanbanTaskColumn tasks={sortedTasks} column="completed" />
 						</div>
 					</DragDropProvider>
 				</motion.div>

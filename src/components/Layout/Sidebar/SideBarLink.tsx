@@ -14,11 +14,7 @@ const SideBarLink = ({ to, icon: Icon, label }: Props) => {
 		<NavLink
 			to={to}
 			className={({ isActive }) =>
-				cn(
-					isActive
-						? `${BUTTON_CLASSNAME}`
-						: `${BUTTON_INACTIVE} hover:bg-background-inactive-hover hover:text-inactive-foreground-hover`,
-				)
+				cn(isActive ? `${BUTTON_CLASSNAME}` : `${BUTTON_INACTIVE}`)
 			}
 		>
 			<Icon size={20} />

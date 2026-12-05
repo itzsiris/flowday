@@ -22,27 +22,30 @@ const AuthPage = () => {
 		>
 			<CustomToaster />
 			<Logo size={42} className="text-4xl" />
-			<AnimatePresence mode="wait" initial={false}>
-				<form
-					className="flex flex-col gap-5"
-					onSubmit={handleSubmit(submitForm, onInvalid)}
-				>
-					<div className="flex gap-2">
-						<Button
-							className="justify-center"
-							variant={currentTab === "signin" ? "default" : "inactive"}
-							onClick={() => handleTabChange("signin")}
-						>
-							Sign In
-						</Button>
-						<Button
-							className="justify-center"
-							variant={currentTab === "signup" ? "default" : "inactive"}
-							onClick={() => handleTabChange("signup")}
-						>
-							Sign Up
-						</Button>
-					</div>
+
+			<form
+				className="flex flex-col gap-5"
+				onSubmit={handleSubmit(submitForm, onInvalid)}
+			>
+				<div className="flex gap-2">
+					<Button
+						type="button"
+						className="justify-center"
+						variant={currentTab === "signin" ? "default" : "inactive"}
+						onClick={() => handleTabChange("signin")}
+					>
+						Sign In
+					</Button>
+					<Button
+						type="button"
+						className="justify-center"
+						variant={currentTab === "signup" ? "default" : "inactive"}
+						onClick={() => handleTabChange("signup")}
+					>
+						Sign Up
+					</Button>
+				</div>
+				<AnimatePresence mode="wait" initial={false}>
 					<motion.div
 						className="flex flex-col gap-5"
 						key={currentTab}
@@ -97,8 +100,8 @@ const AuthPage = () => {
 							</Button>
 						)}
 					</motion.div>
-				</form>
-			</AnimatePresence>
+				</AnimatePresence>
+			</form>
 		</motion.div>
 	);
 };

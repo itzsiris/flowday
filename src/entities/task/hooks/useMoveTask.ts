@@ -1,7 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { moveTask } from "../task.api";
-import { type ITask, type TTaskColumn } from "../task.types";
+import type { ITask, TTaskColumn } from "../task.types";
 
 const useMoveTask = () => {
 	const queryClient = useQueryClient();
